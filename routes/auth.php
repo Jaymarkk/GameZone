@@ -40,6 +40,11 @@ Route::middleware('guest')->group(function () {
         ->name('password.store');
 });
 
+// SIGNED EMAIL VERIFICATION LINK (OUTSIDE AUTH)
+Route::get('verify-email/{id}/{hash}', VerifyEmailController::class)
+    ->middleware(['signed', 'throttle:6,1'])
+    ->name('verification.verify');
+
 
 Route::middleware('auth')->group(function () {
 
@@ -48,7 +53,6 @@ Route::middleware('auth')->group(function () {
 
         $user = $request->user();
 
-        // Redirect already verified users
         if ($user->hasVerifiedEmail()) {
 
             if ($user->role === 'admin') {
@@ -61,12 +65,6 @@ Route::middleware('auth')->group(function () {
         return view('auth.verify-email');
 
     })->name('verification.notice');
-
-
-    // VERIFY EMAIL LINK
-    Route::get('verify-email/{id}/{hash}', VerifyEmailController::class)
-        ->middleware(['signed', 'throttle:6,1'])
-        ->name('verification.verify');
 
 
     // RESEND VERIFICATION EMAIL
