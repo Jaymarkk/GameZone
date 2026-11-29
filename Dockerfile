@@ -14,6 +14,7 @@ FROM composer:2 AS vendor
 WORKDIR /app
 
 COPY composer.json composer.lock ./
+
 RUN composer install \
     --no-dev \
     --prefer-dist \
@@ -49,6 +50,7 @@ RUN apt-get update && apt-get install -y --no-install-recommends \
         libonig-dev \
         libpng-dev \
         libpq-dev \
+        libsqlite3-dev \
         libzip-dev \
         unzip \
     && docker-php-ext-configure gd --with-freetype --with-jpeg \
@@ -59,6 +61,8 @@ RUN apt-get update && apt-get install -y --no-install-recommends \
         mbstring \
         pdo_mysql \
         pdo_pgsql \
+        pdo_sqlite \
+        sqlite3 \
         zip \
     && a2enmod rewrite headers \
     && rm -rf /var/lib/apt/lists/*
@@ -77,8 +81,10 @@ COPY --from=assets /app/public/build ./public/build
 RUN sed -ri 's!/var/www/html!/var/www/html/public!g' /etc/apache2/sites-available/000-default.conf \
     && printf '\n<Directory /var/www/html/public>\n    AllowOverride All\n    Require all granted\n</Directory>\n' >> /etc/apache2/sites-available/000-default.conf \
     && mkdir -p storage/framework/cache/data storage/framework/sessions storage/framework/views storage/logs bootstrap/cache \
-    && chown -R www-data:www-data storage bootstrap/cache
+    && touch database/database.sqlite \
+    && chown -R www-data:www-data storage bootstrap/cache database \
+    && chmod -R 775 storage bootstrap/cache database
 
 EXPOSE 80
 
-CMD ["sh", "-c", "sed -ri \"s!Listen 80!Listen ${PORT}!g\" /etc/apache2/ports.conf; sed -ri \"s!<VirtualHost \\*:80>!<VirtualHost *:${PORT}>!g\" /etc/apache2/sites-available/000-default.conf; php artisan config:cache; php artisan route:cache; php artisan view:cache; apache2-foreground"]
+CMD ["sh", "-c", "sed -ri \"s!Listen 80!Listen ${PORT}!g\" /etc/apache2/ports.conf; sed -ri \"s!<VirtualHost \\*:80>!<VirtualHost *:${PORT}>!g\" /etc/apache2/sites-available/000-default.conf; php artisan config:cache; php artisan migrate --force; php artisan view:cache; apache2-foreground"]
