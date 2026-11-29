@@ -75,6 +75,7 @@ COPY --from=vendor /app/database ./database
 COPY --from=vendor /app/resources ./resources
 COPY --from=vendor /app/routes ./routes
 COPY artisan ./
+COPY composer.json ./
 COPY public ./public
 COPY --from=assets /app/public/build ./public/build
 
