@@ -1,3 +1,4 @@
+
 FROM node:20-bookworm-slim AS assets
 
 WORKDIR /app
@@ -62,7 +63,6 @@ RUN apt-get update && apt-get install -y --no-install-recommends \
         pdo_mysql \
         pdo_pgsql \
         pdo_sqlite \
-        sqlite3 \
         zip \
     && a2enmod rewrite headers \
     && rm -rf /var/lib/apt/lists/*
