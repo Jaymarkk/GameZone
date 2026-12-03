@@ -6,6 +6,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>GameZone Email Verification</title>
 </head>
+
 <body style="margin:0; padding:0; background-color:#080d20; font-family:Arial,Helvetica,sans-serif;">
 
     <div style="padding:40px 15px; background-color:#080d20;">
@@ -16,8 +17,9 @@
             <div style="text-align:center; padding:35px 20px; background-color:#101a38; border-bottom:1px solid #342567;">
 
                 <!-- GAMEZONE LOGO -->
-                <img src="{{ $message->embed(public_path('images/gamezone-logo.svg')) }}"
+                <img src="{{ asset('images/gamezone-logo.svg') }}"
                      alt="GameZone"
+                     width="220"
                      style="width:220px; max-width:100%; height:auto; display:block; margin:0 auto 15px;">
 
                 <div style="font-size:12px; letter-spacing:5px; color:#8ca8ff;">
@@ -47,12 +49,16 @@
                     and start your gaming journey.
                 </p>
 
-                <!-- BUTTON -->
+                <!-- VERIFICATION BUTTON -->
                 <div style="margin:35px 0;">
+
                     <a href="{{ $url }}"
                        style="display:inline-block; padding:16px 32px; background-color:#635bff; background-image:linear-gradient(90deg,#635bff,#06b6d4); color:#ffffff; text-decoration:none; font-weight:bold; font-size:16px; border-radius:10px;">
+
                         Verify Email Address &rarr;
+
                     </a>
+
                 </div>
 
                 <!-- FALLBACK LINK -->
@@ -61,9 +67,11 @@
                 </p>
 
                 <p style="word-break:break-all; font-size:12px; line-height:1.7;">
+
                     <a href="{{ $url }}" style="color:#8b7cff;">
                         {{ $url }}
                     </a>
+
                 </p>
 
                 <hr style="border:0; border-top:1px solid #263253; margin:35px 0;">
